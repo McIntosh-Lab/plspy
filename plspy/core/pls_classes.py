@@ -75,7 +75,7 @@ class PLSBase(abc.ABC):
 class _MeanCentreTaskPLS(PLSBase):
     """Driver class for Mean-Centred Task PLS.
 
-    Classed called for Mean-Centred Task PLS. TODO: add more here.
+    Classed called for Mean-Centred Task PLS.
 
     Parameters
     ----------
@@ -89,7 +89,7 @@ class _MeanCentreTaskPLS(PLSBase):
         the number of participants in that group. E.g. in (7,6,5), group 1
         would have 7 participants and group 3 would have 5 participants.
     num_conditions : int
-        Number of conditions in each matrix.
+        Number of conditions.
     Y: None
         Not used in Mean-Centred Task PLS.
     num_perm : int, optional
@@ -124,54 +124,23 @@ class _MeanCentreTaskPLS(PLSBase):
 
     Attributes
     ----------
-    X : np.array
-        Input neural matrix for use with PLS. Each participant's
-        data must be flattened and concatenated to form a single 2-dimensional
-        matrix, separated by condition, for each group.
-    groups_sizes : tuple
-        Tuple containing sizes of conditions, where each entry in the tuple
-        corresponds to a group and each value in the entry corresponds to
-        the number of participants in that group. E.g. in (7,6,5), group 1
-        would have 7 participants and group 3 would have 5 participants.
     num_groups : int
         Value specifying the number of groups in the input data.
-    num_conditions : int
-        Number of conditions in each matrix.
     cond_order: array-like
         List/array where each entry holds the number of subjects per condition
         for each group in the input matrix.
-    num_perm : int
-        Optional value specifying the number of iterations for the permutation
-        test. Defaults to 0, meaning no permutation test will be run unless
-        otherwise specified by the user.
-    num_boot : int
-        Optional value specifying the number of iterations for the bootstrap
-        test. Defaults to 0, meaning no bootstrap test will be run unless
-        otherwise specified by the user.
-    num_split : int
-        Optional value specifying the number of splits for the resproducibilty
-        tests. Defaults to 0, meaning no reproducibilty test will be run unless
-        otherwise specified by the user.
-    CI : float
-        Confidence level (e.g., 0.95) used when computing bootstrap confidence intervals
-        for singular vectors and for split-half reproducibility tests.
-    lv : int
-        Optional value specifying the largest number of LV to be evaluated in the
-        reproducibility tests.
     X_means: np.array
-        Mean-values of X array on axis-0 (column-wise).
+        Mean values computed during mean-centering.
     X_mc: np.array
         Mean-centred values corresponding to input matrix X.
     U: np.array
-        Eigenvectors of matrix `X_mc`*`X_mc`^T;
-        left singular vectors.
+        Left singular vectors.
     s: np.array
-        Vector containing diagonal of the singular values.
+        Singular values.
     V: np.array
-        Eigenvectors of matrix `X_mc`^T*`X_mc`;
-        right singular vectors.
+        Right singular vectors.
     X_latent : np.array
-        Latent variables of input X; dot-product of X_mc and V.
+        X Latent variables. Brain scores.
     resample_tests : class
         Class containing results for permutation and bootstrap tests. See
         documentation on Resample Tests for more information.
@@ -426,62 +395,26 @@ class _RegularBehaviourPLS(_MeanCentreTaskPLS):
 
     Attributes
     ----------
-    X : np.array
-        Input neural matrix/matrices for use with PLS. Each participant's
-        data must be flattened and concatenated to form a single 2-dimensional
-        matrix, separated by condition, for each group.
-    Y : np.array
-        Input behavioural matrix for use with PLS. Each participant's
-        data must be flattened and concatenated to form a single 2-dimensional
-        matrix, separated by condition, for each group.
-    groups_sizes : tuple
-        Tuple containing sizes of conditions, where each entry in the tuple
-        corresponds to a group and each value in the entry corresponds to
-        the number of participants in that group. E.g. in (7,6,5), group 1
-        would have 7 participants and group 3 would have 5 participants.
     num_groups : int
         Value specifying the number of groups in the input data.
-    num_conditions : int
-        Number of conditions in each matrix.
     cond_order : array-like
         List/array where each entry holds the number of subjects per condition
         for each group in the input matrix.
-    num_perm : int
-        Optional value specifying the number of iterations for the permutation
-        test. Defaults to 0, meaning no permutation test will be run unless
-        otherwise specified by the user.
-    num_boot : int
-        Optional value specifying the number of iterations for the bootstrap
-        test. Defaults to 0, meaning no bootstrap test will be run unless
-        otherwise specified by the user.
-    num_split : int
-        Optional value specifying the number of splits for the resproducibilty
-        tests. Defaults to 0, meaning no reproducibilty test will be run unless
-        otherwise specified by the user.
-    CI : float
-        Confidence level (e.g., 0.95) used when computing bootstrap confidence intervals
-        for singular vectors and for split-half reproducibility tests.
-    lv : int
-        Optional value specifying the largest number of LV to be evaluated in the
-        reproducibility tests.
-    X_means: np.array
-        Mean-values of X array on axis-0 (column-wise).
-    X_mc: np.array
-        Mean-centred values corresponding to input matrix X.
+    R : np.ndarray
+        Correlation matrix computed between X and Y across all subjects within 
+        condition and group
     U: np.array
-        Eigenvectors of matrix `X_mc`*`X_mc`^T;
-        left singular vectors.
+        Left singular vectors.
     s: np.array
-        Vector containing diagonal of the singular values.
+        Singular values.
     V: np.array
-        Eigenvectors of matrix `X_mc`^T*`X_mc`;
-        right singular vectors.
+        Right singular vectors.
     Y_latent : np.array
-        Latent variables for contrasts.
+        Y Latent variables. Behaviour scores.
     X_latent : np.array
-        Latent variables of input X; dot-product of X_mc and V.
+        X Latent variables. Brain scores.
     lvcorrs : np.array
-        Computed latent variable correlations
+        Computed latent variable correlations.
     resample_tests : class
         Class containing results for permutation and bootstrap tests. See
         documentation on Resample Tests for more information.
@@ -704,60 +637,21 @@ class _ContrastTaskPLS(_MeanCentreTaskPLS):
 
     Attributes
     ----------
-    X : np.array
-        Input neural matrix/matrices for use with PLS. Each participant's
-        data must be flattened and concatenated to form a single 2-dimensional
-        matrix, separated by condition, for each group.
-    Y : np.array
-        Input behavioural matrix for use with PLS. Each participant's
-        data must be flattened and concatenated to form a single 2-dimensional
-        matrix, separated by condition, for each group.
-    groups_sizes : tuple
-        Tuple containing sizes of conditions, where each entry in the tuple
-        corresponds to a group and each value in the entry corresponds to
-        the number of participants in that group. E.g. in (7,6,5), group 1
-        would have 7 participants and group 3 would have 5 participants.
     num_groups : int
         Value specifying the number of groups in the input data.
-    num_conditions : int
-        Number of conditions in each matrix.
     cond_order : array-like
         List/array where each entry holds the number of subjects per condition
         for each group in the input matrix.
-    num_perm : int
-        Optional value specifying the number of iterations for the permutation
-        test. Defaults to 0, meaning no permutation test will be run unless
-        otherwise specified by the user.
-    num_boot : int
-        Optional value specifying the number of iterations for the bootstrap
-        test. Defaults to 0, meaning no bootstrap test will be run unless
-        otherwise specified by the user.
-    num_split : int
-        Optional value specifying the number of splits for the resproducibilty
-        tests. Defaults to 0, meaning no reproducibilty test will be run unless
-        otherwise specified by the user.
-    CI : float
-        Confidence level (e.g., 0.95) used when computing bootstrap confidence intervals
-        for singular vectors and for split-half reproducibility tests.
-    lv : int
-        Optional value specifying the largest number of LV to be evaluated in the
-        reproducibility tests.
-    X_means: np.array
-        Mean-values of X array on axis-0 (column-wise).
-    X_mc: np.array
+    R: np.array
         Mean-centred values corresponding to input matrix X.
     U: np.array
-        Eigenvectors of matrix `X_mc`*`X_mc`^T;
-        left singular vectors.
+        Left singular vectors.
     s: np.array
-        Vector containing diagonal of the singular values.
+        Singular values.
     V: np.array
-        Eigenvectors of matrix `X_mc`^T*`X_mc`;
-        right singular vectors.
-    Y_latent : np.array
-        Latent variables for contrasts.
+        Right singular vectors.
     X_latent : np.array
-        Latent variables of input X; dot-product of X_mc and V.
+        X Latent variables. Brain scores.
     lvintercorrs : np.array
         U.T * U.
     resample_tests : class
@@ -975,60 +869,24 @@ class _ContrastBehaviourPLS(_ContrastTaskPLS):
 
     Attributes
     ----------
-    X : np.array
-        Input neural matrix/matrices for use with PLS. Each participant's
-        data must be flattened and concatenated to form a single 2-dimensional
-        matrix, separated by condition, for each group.
-    Y : np.array
-        Input behavioural matrix for use with PLS. Each participant's
-        data must be flattened and concatenated to form a single 2-dimensional
-        matrix, separated by condition, for each group.
-    groups_sizes : tuple
-        Tuple containing sizes of conditions, where each entry in the tuple
-        corresponds to a group and each value in the entry corresponds to
-        the number of participants in that group. E.g. in (7,6,5), group 1
-        would have 7 participants and group 3 would have 5 participants.
     num_groups : int
         Value specifying the number of groups in the input data.
-    num_conditions : int
-        Number of conditions in each matrix.
     cond_order : array-like
         List/array where each entry holds the number of subjects per condition
         for each group in the input matrix.
-    num_perm : int
-        Optional value specifying the number of iterations for the permutation
-        test. Defaults to 0, meaning no permutation test will be run unless
-        otherwise specified by the user.
-    num_boot : int
-        Optional value specifying the number of iterations for the bootstrap
-        test. Defaults to 0, meaning no bootstrap test will be run unless
-        otherwise specified by the user.
-    num_split : int
-        Optional value specifying the number of splits for the resproducibilty
-        tests. Defaults to 0, meaning no reproducibilty test will be run unless
-        otherwise specified by the user.
-    CI : float
-        Confidence level (e.g., 0.95) used when computing bootstrap confidence intervals
-        for singular vectors and for split-half reproducibility tests.
-    lv : int
-        Optional value specifying the largest number of LV to be evaluated in the
-        reproducibility tests.
-    X_means: np.array
-        Mean-values of X array on axis-0 (column-wise).
-    X_mc: np.array
-        Mean-centred values corresponding to input matrix X.
+    R : np.ndarray
+        Correlation matrix computed between X and Y across all subjects within 
+        condition and group.
     U: np.array
-        Eigenvectors of matrix `X_mc`*`X_mc`^T;
-        left singular vectors.
+        Left singular vectors.
     s: np.array
-        Vector containing diagonal of the singular values.
+        Singular values.
     V: np.array
-        Eigenvectors of matrix `X_mc`^T*`X_mc`;
-        right singular vectors.
+        Right singular vectors.
     Y_latent : np.array
-        Latent variables for contrasts.
+        Y Latent variables. Behaviour scores.
     X_latent : np.array
-        Latent variables of input X; dot-product of X_mc and V.
+        X Latent variables. Brain scores.
     lvintercorrs : np.array
         U.T * U.
     resample_tests : class
@@ -1225,6 +1083,10 @@ class _MultiblockPLS(_RegularBehaviourPLS):
         Input behavioural matrix for use with PLS. Each participant's
         data must be flattened and concatenated to form a single 2-dimensional
         matrix, separated by condition, for each group.
+    bscan : array-like
+        List/array specifying the subset of conditions to be used. E.g., [1 3] for 
+        conditions 1 and 3. The conditions should be listed in ascending order. 
+        Default bscan is all conditions i.e., [1 2 3 4] for 4 conditions.
     num_perm : int, optional
         Optional value specifying the number of iterations for the permutation
         test. Defaults to 0, meaning no permutation test will be run unless
@@ -1246,63 +1108,33 @@ class _MultiblockPLS(_RegularBehaviourPLS):
 
     Attributes
     ----------
-    X : np.array
-        Input neural matrix/matrices for use with PLS. Each participant's
-        data must be flattened and concatenated to form a single 2-dimensional
-        matrix, separated by condition, for each group.
-    Y : np.array
-        Input behavioural matrix for use with PLS. Each participant's
-        data must be flattened and concatenated to form a single 2-dimensional
-        matrix, separated by condition, for each group.
-    groups_sizes : tuple
-        Tuple containing sizes of conditions, where each entry in the tuple
-        corresponds to a group and each value in the entry corresponds to
-        the number of participants in that group. E.g. in (7,6,5), group 1
-        would have 7 participants and group 3 would have 5 participants.
     num_groups : int
         Value specifying the number of groups in the input data.
-    num_conditions : int
-        Number of conditions in each matrix.
     cond_order : array-like
         List/array where each entry holds the number of subjects per condition
         for each group in the input matrix.
-    num_perm : int
-        Optional value specifying the number of iterations for the permutation
-        test. Defaults to 0, meaning no permutation test will be run unless
-        otherwise specified by the user.
-    num_boot : int
-        Optional value specifying the number of iterations for the bootstrap
-        test. Defaults to 0, meaning no bootstrap test will be run unless
-        otherwise specified by the user.
-    num_split : int
-        Optional value specifying the number of splits for the resproducibilty
-        tests. Defaults to 0, meaning no reproducibilty test will be run unless
-        otherwise specified by the user.
-    CI : float
-        Confidence level (e.g., 0.95) used when computing bootstrap confidence intervals
-        for singular vectors and for split-half reproducibility tests.
-    lv : int
-        Optional value specifying the largest number of LV to be evaluated in the
-        reproducibility tests.
-    bscan : array-like
-        List/array specifying the subset of conditions to be used. E.g., [1 3] for 
-        conditions 1 and 3. The conditions should be listed in ascending order. 
-        Default bscan is all conditions i.e., [1 2 3 4] for 4 conditions.
-    X_means: np.array
-        Mean-values of X array on axis-0 (column-wise).
-    X_mc: np.array
-        Mean-centred values corresponding to input matrix X.
+    multiblock : np.ndarray
+        Task block stacked with the behaviour block.
     U: np.array
-        Eigenvectors of matrix `X_mc`*`X_mc`^T;
-        left singular vectors.
+        Left singular vectors.
     s: np.array
-        Vector containing diagonal of the singular values.
+        Singular values.
     V: np.array
-        Eigenvectors of matrix `X_mc`^T*`X_mc`;
-        right singular vectors.
+        Right singular vectors.
+    Tv, Bv : np.ndarray
+        Task-block and behaviour-block rows of V.
+    Tvsc : np.ndarray
+        Task design scores.
+    Bvsc : np.ndarray
+        Behaviour design scores.
     Y_latent : np.array
-        Latent variables for contrasts.
+        Tvsc stacked on Bvsc.
+    Tusc : np.ndarray
+        Task brain scores.
+    Busc : np.ndarray
+        Behaviour brain scores.
     X_latent : np.array
+        Tusc stacked on Busc.
     lvcorrs : np.array
         Computed latent variable correlations
     resample_tests : class
@@ -1602,62 +1434,35 @@ class _ContrastMultiblockPLS(_MultiblockPLS):
 
     Attributes
     ----------
-    X : np.array
-        Input neural matrix/matrices for use with PLS. Each participant's
-        data must be flattened and concatenated to form a single 2-dimensional
-        matrix, separated by condition, for each group.
-    Y : np.array
-        Input behavioural matrix for use with PLS. Each participant's
-        data must be flattened and concatenated to form a single 2-dimensional
-        matrix, separated by condition, for each group.
-    groups_sizes : tuple
-        Tuple containing sizes of conditions, where each entry in the tuple
-        corresponds to a group and each value in the entry corresponds to
-        the number of participants in that group. E.g. in (7,6,5), group 1
-        would have 7 participants and group 3 would have 5 participants.
     num_groups : int
         Value specifying the number of groups in the input data.
-    num_conditions : int
-        Number of conditions in each matrix.
     cond_order : array-like
         List/array where each entry holds the number of subjects per condition
         for each group in the input matrix.
-    num_perm : int
-        Optional value specifying the number of iterations for the permutation
-        test. Defaults to 0, meaning no permutation test will be run unless
-        otherwise specified by the user.
-    num_boot : int
-        Optional value specifying the number of iterations for the bootstrap
-        test. Defaults to 0, meaning no bootstrap test will be run unless
-        otherwise specified by the user.
-    num_split : int
-        Optional value specifying the number of splits for the resproducibilty
-        tests. Defaults to 0, meaning no reproducibilty test will be run unless
-        otherwise specified by the user.
-    CI : float
-        Confidence level (e.g., 0.95) used when computing bootstrap confidence intervals
-        for singular vectors and for split-half reproducibility tests.
-    lv : int
-        Optional value specifying the largest number of LV to be evaluated in the
-        reproducibility tests.
-    X_means: np.array
-        Mean-values of X array on axis-0 (column-wise).
-    X_mc: np.array
-        Mean-centred values corresponding to input matrix X.
+    multiblock : np.ndarray
+        Task block stacked with the behaviour block.
     U: np.array
-        Eigenvectors of matrix `X_mc`*`X_mc`^T;
-        left singular vectors.
+        Left singular vectors.
     s: np.array
-        Vector containing diagonal of the singular values.
+        Singular values.
     V: np.array
-        Eigenvectors of matrix `X_mc`^T*`X_mc`;
-        right singular vectors.
+        Right singular vectors.
+    Tv, Bv : np.ndarray
+        Task-block and behaviour-block rows of V.
+    Tvsc : np.ndarray
+        Task design scores.
+    Bvsc : np.ndarray
+        Behaviour design scores.
     Y_latent : np.array
-        Latent variables for contrasts.
+        Tvsc stacked on Bvsc.
+    Tusc : np.ndarray
+        Task brain scores.
+    Busc : np.ndarray
+        Behaviour brain scores.
     X_latent : np.array
-        Latent variables of input X; dot-product of X_mc and V.
+        Tusc stacked on Busc.
     lvcorrs : np.array
-        Computed latent variable correlations
+        Computed latent variable correlations.
     lvintercorrs : np.array
         U.T * U.
     resample_tests : class
